@@ -3,6 +3,7 @@ import { CheckCircle2, Loader2 } from 'lucide-react'
 import { Button } from '../ui/Button'
 import { services } from '../../data/services'
 import contactConfig from '../../data/contact.json'
+import { api, API_URL } from '../../lib/api'
 
 interface FormState {
   name: string
@@ -69,6 +70,16 @@ export function ContactForm() {
     setSubmitting(true)
     setSubmitError('')
     try {
+      if (API_URL) {
+        try {
+          await api('/contact', { body: values })
+          setSubmitted(true)
+          setValues(initial)
+          return
+        } catch {
+          // Backend down or mail not configured yet: fall back to EmailJS below.
+        }
+      }
       const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

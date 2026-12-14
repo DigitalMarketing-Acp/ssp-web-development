@@ -1,5 +1,6 @@
+import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { Facebook, Twitter, Linkedin, MapPin, Phone } from 'lucide-react'
+import { Facebook, Twitter, Linkedin, MapPin, Phone, ChevronDown } from 'lucide-react'
 import { Logo } from '../ui/Logo'
 import { company } from '../../data/company'
 import { capabilities } from '../../data/capabilities'
@@ -14,16 +15,40 @@ const companyLinks = [
 
 const socialIcons = { facebook: Facebook, twitter: Twitter, linkedin: Linkedin }
 
+/** Collapsible on mobile (tap the heading), always open from sm up. */
+function FooterSection({ title, className, children }: { title: string; className: string; children: ReactNode }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <div className={`border-b border-white/10 pb-4 sm:border-0 sm:pb-0 ${className}`}>
+      <h3 className="text-sm font-bold uppercase tracking-wider text-white">
+        <button
+          type="button"
+          onClick={() => setOpen((o) => !o)}
+          aria-expanded={open}
+          className="flex w-full items-center justify-between py-1 text-left uppercase sm:pointer-events-none sm:cursor-default sm:py-0"
+        >
+          {title}
+          <ChevronDown
+            className={`h-4 w-4 transition-transform sm:hidden ${open ? 'rotate-180' : ''}`}
+            aria-hidden="true"
+          />
+        </button>
+      </h3>
+      <div className={`${open ? 'block' : 'hidden'} sm:block`}>{children}</div>
+    </div>
+  )
+}
+
 export function Footer() {
   const year = new Date().getFullYear()
 
   return (
     <footer className="bg-brand-900 text-slate-300">
-      <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:py-16">
+      <div className="container-page grid grid-cols-1 gap-x-6 gap-y-6 py-9 sm:grid-cols-2 sm:gap-10 sm:py-14 lg:grid-cols-12 lg:gap-8 lg:py-16">
         {/* Brand + description */}
         <div className="lg:col-span-4">
           <Logo variant="light" />
-          <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-400">
+          <p className="mt-4 max-w-sm sm:mt-5 text-sm leading-relaxed text-slate-400">
             {company.description}
           </p>
           {company.social.length > 0 && (
@@ -48,9 +73,8 @@ export function Footer() {
         </div>
 
         {/* Company */}
-        <div className="lg:col-span-2">
-          <h3 className="text-sm font-bold uppercase tracking-wider text-white">Company</h3>
-          <ul className="mt-4 flex flex-col gap-2.5 text-sm">
+        <FooterSection title="Company" className="lg:col-span-2">
+          <ul className="mt-3 flex flex-col gap-2 text-sm sm:mt-4 sm:gap-2.5">
             {companyLinks.map((l) => (
               <li key={l.to}>
                 <Link to={l.to} className="text-slate-400 transition-colors hover:text-brand-400">
@@ -59,12 +83,11 @@ export function Footer() {
               </li>
             ))}
           </ul>
-        </div>
+        </FooterSection>
 
         {/* Capabilities & Services */}
-        <div className="lg:col-span-3">
-          <h3 className="text-sm font-bold uppercase tracking-wider text-white">Capabilities</h3>
-          <ul className="mt-4 flex flex-col gap-2.5 text-sm">
+        <FooterSection title="Capabilities" className="lg:col-span-3">
+          <ul className="mt-3 flex flex-col gap-2 text-sm sm:mt-4 sm:gap-2.5">
             {capabilities.map((c) => (
               <li key={c.id}>
                 <Link
@@ -76,12 +99,11 @@ export function Footer() {
               </li>
             ))}
           </ul>
-        </div>
+        </FooterSection>
 
         {/* Contact */}
-        <div className="lg:col-span-3">
-          <h3 className="text-sm font-bold uppercase tracking-wider text-white">Contact</h3>
-          <ul className="mt-4 flex flex-col gap-5 text-sm">
+        <FooterSection title="Contact" className="sm:col-span-2 lg:col-span-3">
+          <ul className="mt-3 flex flex-col gap-4 text-sm sm:mt-4 sm:gap-5">
             {[company.offices.usa, company.offices.india].map((office) => (
               <li key={office.label}>
                 <p className="font-semibold text-white">{office.label}</p>
@@ -99,11 +121,11 @@ export function Footer() {
               </li>
             ))}
           </ul>
-        </div>
+        </FooterSection>
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container-page flex flex-col items-center justify-between gap-3 py-6 text-sm text-slate-400 sm:flex-row">
+        <div className="container-page flex flex-col items-center justify-between gap-3 py-4 text-center text-xs text-slate-400 sm:flex-row sm:py-6 sm:text-sm">
           <p>
             © {year} {company.name}. All rights reserved.
           </p>

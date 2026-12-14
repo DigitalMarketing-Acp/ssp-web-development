@@ -8,6 +8,9 @@ dist-ssr
 .env.*
 !.env.example
 
+# Backend uploads (resumes contain personal data)
+server/uploads
+
 # Editor
 .vscode/*
 !.vscode/extensions.json
@@ -21,3 +24,6 @@ npm-debug.log*
 
 # Build output (GitHub Actions builds and deploys it)
 dist
+
+# Admin-managed jobs file (runtime data)
+server/data
