@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Users, Cpu, Stethoscope } from 'lucide-react'
 import { Reveal } from '../ui/Reveal'
 import miteshPortrait from '../../assets/Mitesh.jpg'
-import vijayPortrait from '../../assets/Vijay.jpeg'
+import vijayPortrait from '../../assets/Vijay.png'
 
 const leadershipPillars = [
   {
@@ -33,6 +33,7 @@ interface VerifiedLeader {
   role: string
   organization: string
   image: string
+  imagePosition?: string
   initials: string
   alt: string
   bio: string[]
@@ -56,6 +57,7 @@ const verifiedLeaders: VerifiedLeader[] = [
     role: 'General Manager',
     organization: 'Solid State Practice',
     image: vijayPortrait,
+    imagePosition: "50% 50%",
     initials: 'VC',
     alt: 'Vijay Chandran, General Manager',
     bio: [
@@ -208,7 +210,8 @@ function LeaderRow({ leader, reversed }: { leader: VerifiedLeader; reversed: boo
             <img
               src={leader.image}
               alt={leader.alt}
-              className="h-full w-full object-cover object-top"
+              className="h-full w-full object-cover"
+              style={{ objectPosition: leader.imagePosition ?? "top" }}
               loading="lazy"
               decoding="async"
               onError={() => setImgOk(false)}
